@@ -2,73 +2,100 @@
 
 ## Functional requirements
 
-### Accounts
+### Accounts and login
 
-- **FR-01** The system shall allow users to create an account with their full name, username, profession, password and email.
+- **FR-01** The system shall allow a visitor to register an account with their full name, username, email address, role and password.
+- **FR-02** The system shall allow registered users to log in with their email address and password.
+- **FR-03** The system shall allow a user who has forgotten their password to reset it through a link sent to their email address.
 
-### Cars and auctions (seller)
+### Cars
 
-- **FR-02** The system shall let a seller add their car's name, description, history, photos, colour, model, year and condition, so that it appears in the user's account.
+- **FR-04** The system shall allow a seller to add a car with the following details: make, model, year, colour, mileage (km), condition, description, estimated value and photos.
+  - **Constraint:** At least 50 photos are required.
+- **FR-05** The system shall show a short explanation of each condition level (_Excellent_, _Good_, _Fair_, _Poor_).
+<!-- - **FR-XX** The system shall accept a description of at least 10,000 characters and keep paragraphs and line breaks when the text is pasted from a word processor. -->
+- **FR-06** The system shall allow a seller to edit the details of their own cars.
+- **FR-07** The system shall show a seller an overview of all their own cars and auctions with their corresponding properties.
+- **FR-08** The system shall allow a seller to delete their own car.
+  - **Constraint:** A car with a pending or active auction cannot be deleted.
+  - **Note:** If a car is deleted, all the ended auctions of that car will be deleted too.
+- **FR-09** The system shall show the seller their cars with all there properties.
   - **Note:** Auction details must be clearly visible. Details matter a lot.
-- **FR-03** The system shall let a seller create an auction from one of the cars in their account, with a minimum bid, a reserve and an end date.
+
+### Creating and ending auctions
+
+- **FR-10** The system shall let a seller create an auction from one of the cars in their account, with a minimum bid, a reserve and an end date.
+  - **Constraint:** The start date must not be in the past.
   - **Constraint:** The end date must be at least 3 days after the start date.
-- **FR-04** The system shall allow sellers to view all their cars and auctions.
-- **FR-05** Once an auction has been created, it shall only be removed with the administrator's approval.
+  - **Constraint:** The reserve price must not be lower than the starting price.
+  - **Constraint:** A car can have at most one pending or active auction at a time.
+- **FR-11** The system shall explain the difference between the starting price and the reserve price.
+- **FR-12** When an auction ends, the system shall mark the car as sold to the highest bidder.
 
-### Browsing and bidding
+### Browsing auctions
 
-- **FR-06** The system shall let viewers see all auctions currently in the system, showing each car's make, name, colour, model, year, photo and condition.
-- **FR-07** The system shall let users filter cars on make, name, colour, model, year and condition.
-- **FR-08** The system shall let users click on a car to view its name, description, history, photos, colour, model, year, condition, bid history, current bid amount, start date, end date and time remaining.
-  - **Note:** The system shall clearly explain what the different conditions mean.
-- **FR-09** The system shall allow a user to place a bid on a car if and only if the end date has not been reached.
-  - **Constraint:** The bid must be higher than the current highest bid.
-- **FR-10** When an auction reaches its end date without the reserve price being met, the car shall not be sold and the auction shall immediately move from active to closed.
-- **FR-11** The system shall allow users to view all users with their name, role, number of bids and number of auctions.
+- **FR-13** The system shall show an overview of auctions with, for each auction: the main photo, make, model, year, condition, current highest bid, status and end date and time. Visitors can view this without logging in.
+- **FR-14** The system shall let users filter cars on make, name, colour, model, year and condition.
+- **FR-15** The system shall keep the selected filters when the user opens an auction and goes back to the overview.
+- **FR-16** The system shall show a detail page for each auction with: all car details, all photos, the full description, the status in words, the starting price, the current highest bid, the number of bids, and the start and end date and time.
+- **FR-17** The system shall show the bid history of each auction: the amount and the date and time of every bid, without showing who placed it.
+- **FR-18** The system shall keep ended auctions viewable, including their bid history and their outcome.
 
-### Administrator
+### Bidding
 
-- **FR-12** The system shall allow the administrator to delete auctions and to delete fraudulent accounts.
-  - **Constraint:** When a user or administrator wants to delete a car, the system must check whether the car has open auctions.
-- **FR-13** The system shall show a confirmation asking whether the administrator is sure they want to delete an account, car or auction.
-- **FR-14** The system shall let the administrator change the end date of an auction.
-- **FR-15** The system shall allow the administrator to view all current users.
-- **FR-16** The system shall allow the administrator to view all current cars.
-- **FR-17** The system shall allow the administrator to view all current auctions and all closed auctions.
-- **FR-18** The system shall allow the administrator to search for specific users by name or email.
-- **FR-19** The system shall allow the administrator to search for cars by make, name or brand.
-- **FR-20** The system shall allow the administrator to move an auction from pending back to active by changing the end date.
-  - **Constraint:** The administrator must not be able to move an auction from closed to active or pending.
+- **FR-19** The system shall allow a logged-in buyer to place a bid on an active auction.
+  - **Constraint:** The bid must be higher than the current highest bid. If there are no bids yet, the bid must be at least the starting price.
+- **FR-20** The system shall show a buyer an overview of the auctions they have bid on.
+
+### Admin
+
+- **FR-21** The system shall allow staff to view all users, all cars and all auctions (of every status).
+- **FR-22** The system shall allow staff to search for users by name or email, for cars by make, model or seller, and for auctions by car or seller.
+- **FR-23** The system shall allow staff to change the status of an auction.
+  - **Constraint:** This must only be possible when changing from pending back to active.
+- **FR-24** The system shall allow staff to change the start and end date of a pending auction.
+- **FR-25** Before staff cancel an auction, change its status, or delete a car or account, the system shall ask for confirmation and show exactly what will be affected: the make, model and year of the car, the seller's name, the auction's start and end date, the current highest bid and the number of bids.
+- **FR-26** The system shall allow the admin to remove a car listing.
+  - **Constraint:** This should only happen if the auction is fraudulent.
+- **FR-27** The system shall show the CEO an overview of all auctions.
+- **FR-28** The website shall be available in Dutch and English.
 
 ---
 
 ## Non-functional requirements
 
-### Technology
+### Architecture and technology
 
-- **NFR-01** The frontend shall be built with Svelte.
-- **NFR-02** The backend shall be built with Prisma, Express.js, TypeScript and _[TODO: complete]_.
-- **NFR-03** The system shall use JWT tokens for authentication.
+- **NFR-01** The frontend shall be built with SvelteKit and TypeScript.
+- **NFR-02** The backend services shall be built with Node.js 24, TypeScript, Express.js and Prisma.
+- **NFR-03** The backend shall consist of separate services.
+- **NFR-04** The system shall use a server based database like PostgreSQL.
 
-### Performance
+### Security
 
-- **NFR-04** When a bid is placed, the system shall update the status immediately without a page refresh.
-- **NFR-05** Updating the system status shall take no more than 5 seconds. _[TODO: complete]_
-- **NFR-06** The system shall check within 4 seconds whether a car can be deleted.
-- **NFR-07** The system shall delete the car anyway if it has to wait more than 5 seconds for a response.
+- **NFR-05** The system shall use signed JWT tokens for authentication that expire after 7 days.
+- **NFR-07** The system shall safely handle user data.
+- **NFR-08** The system shall validate the bid a user puts in.
 
-### Usability and design
+### Performance and capacity
 
-- **NFR-08** The website must look professional, polished, calm, not attention-grabbing and trustworthy.
-- **NFR-09** The website must work on phones, tablets and PCs.
-- **NFR-10** The system must be very easy to use.
-- **NFR-11** When creating or viewing an auction, the definition of the reserve must be clearly visible and explained.
-- **NFR-12** The description of a car shall be clearly visible.
-- **NFR-13** Error messages must be clear and straight to the point.
-- **NFR-14** The administrator page must have a layout closely resembling Excel.
+- **NFR-09** When a user deletes a car, the system shall show that it is working within 1 second and shall show the result (deleted, or not deleted with the reason) within 5 seconds.
+- **NFR-10** The system shall support at least 3,000 registered users and 100 auctions per month.
 
-### Reliability and security
+### Availability and reliability
 
-- **NFR-15** The system shall be highly reliable. Data integrity must be exceptional.
-- **NFR-16** When a description is added to a car, the system should immediately store it in the database.
-- **NFR-17** The system shall not allow users to view other people's pages.
+- **NFR-11** The database will have a flag to indicate if a car is deleted or not.
+- **NFR-12** If the auction service does not answer the deletion check within 5 seconds, the catalog service shall delete the car anyway and log a warning with the car's ID and the time, so staff can follow it up manually.
+- **NFR-13** The platform shall be available at least 99% of the time per calendar month.
+- **NFR-14** When a description is added to a car, the system should immediately store it in the database.
+
+### Usability and accessibility
+
+- **NFR-15** The system must never show information with colour alone.
+- **NFR-16** The system must be able to work from a phone.
+- **NFR-17** Error messages must be in simple language and explain what went wrong.
+
+### Look and feel
+- **NFR-18** The website must look professional, polished, calm, not attention-grabbing and trustworthy.
+- **NFR-19** The website must have a personal element.
+- **NFR-19** The admin environment must closely resemble excel.
