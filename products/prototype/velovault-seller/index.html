@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My garage | VeloVault</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="layout-wide">
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="logo" href="index.html">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="16" cy="16" r="3.5" fill="currentColor"/><path d="M3.5 14.5h9M19.5 14.5h9M16 19.5V29" stroke="currentColor" stroke-width="3"/></svg>
+        VeloVault
+      </a>
+      <nav class="main-nav" aria-label="Seller">
+        <a href="index.html" aria-current="page">My garage</a>
+        <a href="add-car.html">Add a car</a>
+        <a href="create-auction.html">New auction</a>
+      </nav>
+      <div class="user">
+        <span class="avatar" aria-hidden="true">JK</span>
+        <span class="user__name">Johan Kodde</span>
+        <a href="register.html">Log out</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+
+    <!-- FR-04: the seller sees all their cars and auctions -->
+    <div class="page-head">
+      <div>
+        <h1>My garage</h1>
+        <p class="lede">5 cars, 3 open auctions and 34 bids so far.</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn--secondary" href="add-car.html">Add a car</a>
+        <a class="btn btn--primary" href="create-auction.html">New auction</a>
+      </div>
+    </div>
+
+    <section class="section" aria-labelledby="auctions-title">
+      <div class="section__head">
+        <h2 id="auctions-title">My auctions</h2>
+        <p class="section__note">An auction can only be removed once an administrator approves it.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="table table--stack">
+          <thead>
+            <tr>
+              <th scope="col">Car</th>
+              <th scope="col">Status</th>
+              <th scope="col" class="num">Current bid</th>
+              <th scope="col" class="num">Bids</th>
+              <th scope="col">Reserve</th>
+              <th scope="col">Started</th>
+              <th scope="col">Ends</th>
+              <th scope="col"><span class="sr-only">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="td-car">
+                <div class="car-cell">
+                  <div class="photo c-green" role="img" aria-label="Jaguar E-Type"></div>
+                  <div>
+                    <div class="car-cell__name">1967 Jaguar E-Type Series 1 Roadster</div>
+                  </div>
+                </div>
+              </td>
+              <td data-label="Status"><span class="status status--active">Active</span></td>
+              <td data-label="Current bid" class="num">€118,500</td>
+              <td data-label="Bids" class="num">14</td>
+              <td data-label="Reserve"><span>€110,000<br><span class="reserve reserve--met">Met</span></span></td>
+              <td data-label="Started" class="td-date"><span>6 Oct 2026<br>10:00</span></td>
+              <td data-label="Ends" class="td-date"><span>16 Oct<br>20:00<br><span class="muted">3 days 8 hrs left</span></span></td>
+              <td class="td-action"><a class="btn btn--secondary btn--sm" href="auction.html">View auction</a></td>
+            </tr>
+            <tr>
+              <td class="td-car">
+                <div class="car-cell">
+                  <div class="photo c-orange" role="img" aria-label="Porsche 911"></div>
+                  <div>
+                    <div class="car-cell__name">1973 Porsche 911 2.4 T Targa</div>
+                  </div>
+                </div>
+              </td>
+              <td data-label="Status"><span class="status status--active">Active</span></td>
+              <td data-label="Current bid" class="num">€61,000</td>
+              <td data-label="Bids" class="num">9</td>
+              <td data-label="Reserve"><span>€68,000<br><span class="reserve reserve--open">Not met yet</span></span></td>
+              <td data-label="Started" class="td-date"><span>9 Oct 2026<br>09:00</span></td>
+              <td data-label="Ends" class="td-date"><span>19 Oct<br>18:00<br><span class="muted">6 days 6 hrs left</span></span></td>
+              <td class="td-action"><a class="btn btn--secondary btn--sm" href="auction.html">View auction</a></td>
+            </tr>
+            <tr>
+              <td class="td-car">
+                <div class="car-cell">
+                  <div class="photo c-red" role="img" aria-label="Alfa Romeo Giulia"></div>
+                  <div>
+                    <div class="car-cell__name">1965 Alfa Romeo Giulia Sprint GT</div>
+                  </div>
+                </div>
+              </td>
+              <td data-label="Status"><span class="status status--pending">Pending</span></td>
+              <td data-label="Current bid" class="num">€42,750</td>
+              <td data-label="Bids" class="num">11</td>
+              <td data-label="Reserve"><span>€40,000<br><span class="reserve reserve--met">Met</span></span></td>
+              <td data-label="Started" class="td-date"><span>1 Oct 2026<br>10:00</span></td>
+              <td data-label="Ends" class="td-date"><span>Ended 10 Oct<br>20:00<br><span class="muted">Awaiting administrator</span></span></td>
+              <td class="td-action"><a class="btn btn--secondary btn--sm" href="auction.html">View auction</a></td>
+            </tr>
+            <tr>
+              <td class="td-car">
+                <div class="car-cell">
+                  <div class="photo c-silver" role="img" aria-label="Mercedes-Benz 280 SE"></div>
+                  <div>
+                    <div class="car-cell__name">1971 Mercedes-Benz 280 SE 3.5 Coupé</div>
+                  </div>
+                </div>
+              </td>
+              <td data-label="Status"><span class="status status--closed">Closed</span></td>
+              <td data-label="Highest bid" class="num">€54,000</td>
+              <td data-label="Bids" class="num">7</td>
+              <td data-label="Reserve"><span>€58,000<br><span class="reserve reserve--failed">Not met, not sold</span></span></td>
+              <td data-label="Started" class="td-date"><span>25 Sep 2026<br>12:00</span></td>
+              <td data-label="Ended" class="td-date"><span>Ended 2 Oct<br>18:00</span></td>
+              <td class="td-action">
+                <a class="btn btn--secondary btn--sm" href="create-auction.html?car=280se">Relist car</a>
+                <a class="btn btn--quiet btn--sm" href="auction.html">View auction</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="cars-title">
+      <div class="section__head">
+        <h2 id="cars-title">My cars</h2>
+        <p class="section__note">Cars with an open auction can't be deleted.</p>
+      </div>
+
+      <div class="car-grid">
+
+        <article class="car-card">
+          <div class="photo c-green" role="img" aria-label="Jaguar E-Type photo">
+            <span class="plate"><span>1967</span></span>
+          </div>
+          <div class="car-card__body">
+            <h3><a href="car.html">1967 Jaguar E-Type Series 1 Roadster</a></h3>
+            <p class="car-card__specs">Condition: Excellent</p>
+            <div><span class="status status--active">In an active auction</span></div>
+            <div class="car-card__foot">
+              <a class="btn btn--secondary btn--sm" href="auction.html">View auction</a>
+              <button class="btn btn--danger-text btn--sm" type="button" disabled>Delete</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="car-card">
+          <div class="photo c-orange" role="img" aria-label="Porsche 911 photo">
+            <span class="plate"><span>1973</span></span>
+          </div>
+          <div class="car-card__body">
+            <h3><a href="car.html">1973 Porsche 911 2.4 T Targa</a></h3>
+            <p class="car-card__specs">Condition: Good</p>
+            <div><span class="status status--active">In an active auction</span></div>
+            <div class="car-card__foot">
+              <a class="btn btn--secondary btn--sm" href="auction.html">View auction</a>
+              <button class="btn btn--danger-text btn--sm" type="button" disabled>Delete</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="car-card">
+          <div class="photo c-red" role="img" aria-label="Alfa Romeo Giulia photo">
+            <span class="plate"><span>1965</span></span>
+          </div>
+          <div class="car-card__body">
+            <h3><a href="car.html">1965 Alfa Romeo Giulia Sprint GT</a></h3>
+            <p class="car-card__specs">Condition: Good</p>
+            <div><span class="status status--pending">In a pending auction</span></div>
+            <div class="car-card__foot">
+              <a class="btn btn--secondary btn--sm" href="auction.html">View auction</a>
+              <button class="btn btn--danger-text btn--sm" type="button" disabled>Delete</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="car-card">
+          <div class="photo c-silver" role="img" aria-label="Mercedes-Benz 280 SE photo">
+            <span class="plate"><span>1971</span></span>
+          </div>
+          <div class="car-card__body">
+            <h3><a href="car.html">1971 Mercedes-Benz 280 SE 3.5 Coupé</a></h3>
+            <p class="car-card__specs">Condition: Excellent</p>
+            <div><span class="status status--none">Not in an auction</span></div>
+            <div class="car-card__foot">
+              <a class="btn btn--primary btn--sm" href="create-auction.html?car=280se">Create auction</a>
+              <a class="btn btn--danger-text btn--sm" href="#delete-280se">Delete</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="car-card">
+          <div class="photo c-blue" role="img" aria-label="Citroën DS photo">
+            <span class="plate"><span>1959</span></span>
+          </div>
+          <div class="car-card__body">
+            <h3><a href="car.html">1959 Citroën DS 19</a></h3>
+            <p class="car-card__specs">Condition: Good</p>
+            <div><span class="status status--none">Not in an auction</span></div>
+            <div class="car-card__foot">
+              <a class="btn btn--primary btn--sm" href="create-auction.html?car=ds19">Create auction</a>
+              <a class="btn btn--danger-text btn--sm" href="#delete-ds">Delete</a>
+            </div>
+          </div>
+        </article>
+
+        <a class="car-card car-card--add" href="add-car.html">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 12v16M12 20h16" stroke="currentColor" stroke-width="2.5"/></svg>
+          <strong>Add a car</strong>
+          <span>Photos, history and condition</span>
+        </a>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">© 2026 VeloVault, Middelburg</div>
+  </footer>
+
+  <!-- Delete confirmations. The system only offers Delete when the car has no open auction (FR-12). -->
+  <div class="modal" id="delete-280se" role="dialog" aria-modal="true" aria-labelledby="delete-280se-title">
+    <a class="modal__backdrop" href="#close" aria-label="Close"></a>
+    <div class="modal__box">
+      <h2 id="delete-280se-title">Delete Mercedes-Benz 280 SE 3.5 Coupé?</h2>
+      <p>The car, its photos and its details are removed from your garage. This can't be undone.</p>
+      <div class="modal__actions">
+        <a class="btn btn--quiet" href="#close">Keep car</a>
+        <button class="btn btn--danger" type="button">Delete car</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="delete-ds" role="dialog" aria-modal="true" aria-labelledby="delete-ds-title">
+    <a class="modal__backdrop" href="#close" aria-label="Close"></a>
+    <div class="modal__box">
+      <h2 id="delete-ds-title">Delete Citroën DS 19?</h2>
+      <p>The car, its photos and its details are removed from your garage. This can't be undone.</p>
+      <div class="modal__actions">
+        <a class="btn btn--quiet" href="#close">Keep car</a>
+        <button class="btn btn--danger" type="button">Delete car</button>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

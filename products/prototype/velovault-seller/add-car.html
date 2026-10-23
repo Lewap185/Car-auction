@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Add a car | VeloVault</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="logo" href="index.html">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="16" cy="16" r="3.5" fill="currentColor"/><path d="M3.5 14.5h9M19.5 14.5h9M16 19.5V29" stroke="currentColor" stroke-width="3"/></svg>
+        VeloVault
+      </a>
+      <nav class="main-nav" aria-label="Seller">
+        <a href="index.html">My garage</a>
+        <a href="add-car.html" aria-current="page">Add a car</a>
+        <a href="create-auction.html">New auction</a>
+      </nav>
+      <div class="user">
+        <span class="avatar" aria-hidden="true">JK</span>
+        <span class="user__name">Johan Kodde</span>
+        <a href="register.html">Log out</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">My garage</a> / Add a car</nav>
+
+    <!-- FR-02: the seller adds a car to their account -->
+    <div class="page-head">
+      <div>
+        <h1>Add a car</h1>
+        <p class="lede">Collectors bid on detail. Describe the car the way you would to a buyer standing next to it.</p>
+      </div>
+    </div>
+
+    <div class="form-layout">
+
+      <form action="index.html" method="get">
+
+        <section class="form-section" aria-labelledby="s-car">
+          <div class="form-section__head">
+            <h2 id="s-car">The car</h2>
+          </div>
+          <div class="fields">
+            <div class="field">
+              <label class="label" for="make">Make</label>
+              <input class="input" id="make" name="make" type="text" placeholder="Jaguar" required>
+            </div>
+            <div class="field">
+              <label class="label" for="model">Model</label>
+              <input class="input" id="model" name="model" type="text" placeholder="E-Type Series 1 4.2 Roadster" required>
+            </div>
+            <div class="field field--full">
+              <label class="label" for="name">Listing name</label>
+              <input class="input" id="name" name="name" type="text" placeholder="Jaguar E-Type Series 1 Roadster" required>
+              <p class="help">The title bidders see in the auction list.</p>
+            </div>
+            <div class="field">
+              <label class="label" for="year">Year</label>
+              <input class="input" id="year" name="year" type="number" min="1900" max="2026" placeholder="1967" required>
+            </div>
+            <div class="field">
+              <label class="label" for="colour">Colour</label>
+              <input class="input" id="colour" name="colour" type="text" placeholder="British Racing Green" required>
+            </div>
+            <div class="field">
+              <label class="label" for="value">Estimated value</label>
+              <div class="money"><input class="input" id="value" name="estimated_value" type="number" min="0" step="500" placeholder="120000" required></div>
+              <p class="help">What you think the car is worth today. Bidders don't see this amount.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- FR-08 note: conditions are explained wherever they appear -->
+        <section class="form-section" aria-labelledby="s-condition">
+          <div class="form-section__head">
+            <h2 id="s-condition">Condition</h2>
+            <p>Pick the grade that fits best. Bidders see the same explanation on your listing.</p>
+          </div>
+          <div class="choice-list" role="radiogroup" aria-labelledby="s-condition">
+            <label class="choice">
+              <input type="radio" name="condition" value="1" required>
+              <span class="choice__title">Concours</span>
+              <span class="choice__text">Among the best examples anywhere. Restored or preserved to show standard, with no visible flaws.</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="condition" value="2">
+              <span class="choice__title">Excellent</span>
+              <span class="choice__text">Could win a local show. Wear is only visible on close inspection and everything works as it should.</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="condition" value="3">
+              <span class="choice__title">Good</span>
+              <span class="choice__text">A driver's car. Runs well, with small cosmetic flaws and no serious rust.</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="condition" value="4">
+              <span class="choice__title">Fair</span>
+              <span class="choice__text">Runs and drives but needs work. Clear wear, some rust or known mechanical problems.</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="condition" value="5">
+              <span class="choice__title">Project</span>
+              <span class="choice__text">Needs a full restoration. May not run and parts may be missing.</span>
+            </label>
+          </div>
+        </section>
+
+        <section class="form-section" aria-labelledby="s-photos">
+          <div class="form-section__head">
+            <h2 id="s-photos">Photos</h2>
+            <p>Show the car from every side, plus the interior, engine bay, chassis number and paperwork. The first photo becomes the cover.</p>
+          </div>
+          <label class="dropzone">
+            <svg viewBox="0 0 34 34" aria-hidden="true"><rect x="3" y="7" width="28" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="18" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7l2-3h6l2 3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            <strong>Drop photos here or click to choose</strong>
+            <span>JPG or PNG</span>
+            <input type="file" name="photos" accept="image/jpeg,image/png" multiple required>
+          </label>
+        </section>
+
+        <section class="form-section" aria-labelledby="s-story">
+          <div class="form-section__head">
+            <h2 id="s-story">Description and history</h2>
+          </div>
+          <div class="fields">
+            <div class="field field--full">
+              <label class="label" for="description">Description</label>
+              <textarea class="input input--long" id="description" name="description" required placeholder="How the car is today: engine, gearbox, bodywork, interior and anything that doesn't work."></textarea>
+            </div>
+            <div class="field field--full">
+              <label class="label" for="history">History</label>
+              <textarea class="input" id="history" name="history" required placeholder="Previous owners, restorations, service records, rallies or shows. Add years where you can."></textarea>
+            </div>
+          </div>
+        </section>
+
+        <div class="form-foot">
+          <a class="btn btn--quiet" href="index.html">Cancel</a>
+          <button class="btn btn--primary" type="submit">Save car</button>
+        </div>
+
+      </form>
+
+      <aside class="aside">
+        <div class="note">
+          <h2>What happens next</h2>
+          <p>The car is saved to My garage. Nothing is public until you create an auction for it.</p>
+        </div>
+        <div class="note note--warn">
+          <h2>What collectors look for</h2>
+          <ul>
+            <li>Matching chassis and engine numbers</li>
+            <li>Service records and invoices</li>
+            <li>A clear ownership history</li>
+            <li>Known faults, stated honestly</li>
+          </ul>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">© 2026 VeloVault, Middelburg</div>
+  </footer>
+
+</body>
+</html>

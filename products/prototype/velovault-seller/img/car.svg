@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 100">
+  <!-- Placeholder silhouette for car photos. Replace with real photos. -->
+  <ellipse cx="124" cy="89" rx="112" ry="5" fill="#000" opacity=".25"/>
+  <path fill="#f7f8f9" d="M10 73 C8 64 12 58 21 56 L62 50 C74 37 90 31 108 31 L126 31 C140 32 150 39 160 48 L216 54 C227 56 232 63 230 73 Z"/>
+  <path fill="#16181c" opacity=".55" d="M73 49 C83 40 95 35.5 107 35.5 L111 35.5 L111 49 Z"/>
+  <path fill="#16181c" opacity=".55" d="M117 35.5 L125 35.5 C137 36.5 145 41.5 152 49 L117 49 Z"/>
+  <path d="M22 62 L226 64" stroke="#16181c" stroke-opacity=".18" stroke-width="2"/>
+  <circle cx="58" cy="75" r="14" fill="#16181c"/>
+  <circle cx="58" cy="75" r="6.5" fill="#d9dce0"/>
+  <circle cx="190" cy="75" r="14" fill="#16181c"/>
+  <circle cx="190" cy="75" r="6.5" fill="#d9dce0"/>
+</svg>
