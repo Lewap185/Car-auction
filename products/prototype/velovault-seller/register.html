@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create an account | VeloVault</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="auth">
+
+    <div class="auth__visual">
+      <a class="logo" href="register.html">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="16" cy="16" r="3.5" fill="currentColor"/><path d="M3.5 14.5h9M19.5 14.5h9M16 19.5V29" stroke="currentColor" stroke-width="3"/></svg>
+        VeloVault
+      </a>
+      <div class="auth__car" aria-hidden="true"></div>
+      <div class="auth__pitch">
+        <h1>Sell your classic to collectors in the Netherlands and Belgium.</h1>
+        <p>List your car, set your own terms and follow every bid.</p>
+      </div>
+    </div>
+
+    <!-- FR-01: create an account with full name, username, profession, email and password -->
+    <main class="auth__form">
+      <div class="auth__inner">
+        <h2>Create an account</h2>
+        <p>You need an account to list cars and place bids.</p>
+
+        <form action="index.html" method="get">
+          <div class="field">
+            <label class="label" for="fullname">Full name</label>
+            <input class="input" id="fullname" name="fullname" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label class="label" for="username">Username</label>
+            <input class="input" id="username" name="username" type="text" autocomplete="username" required>
+            <p class="help">Shown next to your bids and auctions.</p>
+          </div>
+          <div class="field">
+            <label class="label" for="profession">Profession</label>
+            <input class="input" id="profession" name="profession" type="text" autocomplete="organization-title" required>
+          </div>
+          <div class="field">
+            <label class="label" for="email">Email</label>
+            <input class="input" id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label class="label" for="password">Password</label>
+            <input class="input" id="password" name="password" type="password" autocomplete="new-password" required>
+          </div>
+          <button class="btn btn--primary" type="submit">Create account</button>
+        </form>
+
+        <p class="auth__switch">Already have an account? <a href="index.html">Log in</a></p>
+      </div>
+    </main>
+
+  </div>
+
+</body>
+</html>

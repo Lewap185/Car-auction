@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New auction | VeloVault</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="logo" href="index.html">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="16" cy="16" r="3.5" fill="currentColor"/><path d="M3.5 14.5h9M19.5 14.5h9M16 19.5V29" stroke="currentColor" stroke-width="3"/></svg>
+        VeloVault
+      </a>
+      <nav class="main-nav" aria-label="Seller">
+        <a href="index.html">My garage</a>
+        <a href="add-car.html">Add a car</a>
+        <a href="create-auction.html" aria-current="page">New auction</a>
+      </nav>
+      <div class="user">
+        <span class="avatar" aria-hidden="true">JK</span>
+        <span class="user__name">Johan Kodde</span>
+        <a href="register.html">Log out</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">My garage</a> / New auction</nav>
+
+    <!-- FR-03: the seller creates an auction from one of their cars -->
+    <div class="page-head">
+      <div>
+        <h1>New auction</h1>
+        <p class="lede">Choose a car from your garage and set your terms.</p>
+      </div>
+    </div>
+
+    <div class="form-layout">
+
+      <form action="auction.html" method="get">
+
+        <section class="form-section" aria-labelledby="s-pick">
+          <div class="form-section__head">
+            <h2 id="s-pick">Car</h2>
+            <p>Cars that are already in an open auction can't be chosen. <a href="add-car.html">Add another car</a></p>
+          </div>
+          <div class="choice-list" role="radiogroup" aria-labelledby="s-pick">
+            <label class="choice choice--car">
+              <input type="radio" name="car" value="ds19" checked required>
+              <span class="photo c-blue" aria-hidden="true"></span>
+              <span>
+                <span class="choice__title">1959 Citroën DS 19</span>
+                <span class="choice__text">Bleu Nuage, condition: Good, estimated value: €50,000</span>
+              </span>
+            </label>
+            <label class="choice choice--car">
+              <input type="radio" name="car" value="280se">
+              <span class="photo c-silver" aria-hidden="true"></span>
+              <span>
+                <span class="choice__title">1971 Mercedes-Benz 280 SE 3.5 Coupé</span>
+                <span class="choice__text">Silver Grey Metallic, condition: Excellent, estimated value: €60,000</span>
+              </span>
+            </label>
+            <label class="choice choice--car">
+              <input type="radio" name="car" value="etype" disabled>
+              <span class="photo c-green" aria-hidden="true"></span>
+              <span>
+                <span class="choice__title">1967 Jaguar E-Type Series 1 Roadster</span>
+                <span class="choice__text">Already in an active auction</span>
+              </span>
+            </label>
+            <label class="choice choice--car">
+              <input type="radio" name="car" value="911" disabled>
+              <span class="photo c-orange" aria-hidden="true"></span>
+              <span>
+                <span class="choice__title">1973 Porsche 911 2.4 T Targa</span>
+                <span class="choice__text">Already in an active auction</span>
+              </span>
+            </label>
+            <label class="choice choice--car">
+              <input type="radio" name="car" value="giulia" disabled>
+              <span class="photo c-red" aria-hidden="true"></span>
+              <span>
+                <span class="choice__title">1965 Alfa Romeo Giulia Sprint GT</span>
+                <span class="choice__text">Already in a pending auction</span>
+              </span>
+            </label>
+          </div>
+        </section>
+
+        <section class="form-section" aria-labelledby="s-price">
+          <div class="form-section__head">
+            <h2 id="s-price">Price</h2>
+          </div>
+          <div class="fields">
+            <div class="field">
+              <label class="label" for="min-bid">Minimum bid</label>
+              <div class="money"><input class="input" id="min-bid" name="min_bid" type="number" min="0" step="500" required></div>
+              <p class="help">The first bid has to be at least this amount.</p>
+            </div>
+            <div class="field">
+              <label class="label" for="reserve">Reserve price</label>
+              <div class="money"><input class="input" id="reserve" name="reserve" type="number" min="0" step="500" required></div>
+              <p class="help">The lowest price you'll sell for. Bidders don't see this amount.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="form-section" aria-labelledby="s-dates">
+          <div class="form-section__head">
+            <h2 id="s-dates">Dates</h2>
+            <p>Pick the day and time bidding opens and closes. An auction runs for at least 3 days.</p>
+          </div>
+          <div class="fields">
+            <div class="field">
+              <label class="label" for="start">Start date and time</label>
+              <input class="input" id="start" name="start" type="datetime-local" min="2026-10-13T00:00" required>
+            </div>
+            <div class="field">
+              <label class="label" for="end">End date and time</label>
+              <input class="input" id="end" name="end" type="datetime-local" min="2026-10-16T00:00" required>
+              <p class="help">At least 3 days after the start.</p>
+            </div>
+          </div>
+        </section>
+
+        <div class="form-foot">
+          <label class="confirm">
+            <input type="checkbox" name="understood" required>
+            <span>I understand that once this auction is published, it can only be removed with an administrator's approval.</span>
+          </label>
+          <a class="btn btn--quiet" href="index.html">Cancel</a>
+          <button class="btn btn--primary" type="submit">Publish auction</button>
+        </div>
+
+      </form>
+
+      <aside class="aside">
+        <div class="preview">
+          <div class="photo c-blue" role="img" aria-label="Citroën DS 19 cover photo">
+            <span class="plate"><span>1959</span></span>
+          </div>
+          <div class="preview__body">
+            <p class="preview__label">What bidders will see</p>
+            <h2>Citroën DS 19</h2>
+            <dl class="kv">
+              <dt>Minimum bid</dt><dd>To be set</dd>
+              <dt>Starts</dt><dd>To be set</dd>
+              <dt>Ends</dt><dd>To be set</dd>
+            </dl>
+            <div class="preview__private">
+              <p class="preview__label">Only you see</p>
+              <dl class="kv">
+                <dt>Estimated value</dt><dd>€50,000</dd>
+                <dt>Reserve price</dt><dd>To be set</dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+
+        <div class="note note--warn">
+          <h2>Good to know</h2>
+          <ul>
+            <li>Every bid has to be higher than the current highest bid.</li>
+            <li>If bidding ends below your reserve, the car isn't sold and the auction closes straight away.</li>
+            <li>Only an administrator can change the end date once the auction is live.</li>
+          </ul>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">© 2026 VeloVault, Middelburg</div>
+  </footer>
+
+  <!-- Preselect the car named in the link, e.g. create-auction.html?car=280se -->
+  <script>
+    const car = new URLSearchParams(location.search).get('car');
+    const radio = [...document.querySelectorAll('input[name="car"]')].find(r => r.value === car && !r.disabled);
+    if (radio) radio.checked = true;
+
+    // Show the selected car in the "What bidders will see" preview
+    const choice = document.querySelector('input[name="car"]:checked').closest('.choice');
+    const [year, ...words] = choice.querySelector('.choice__title').textContent.split(' ');
+    const name = words.join(' ');
+    const value = choice.querySelector('.choice__text').textContent.match(/estimated value: (.+)$/)[1];
+    const photo = document.querySelector('.preview .photo');
+    photo.className = choice.querySelector('.photo').className;
+    photo.setAttribute('aria-label', `${name} cover photo`);
+    document.querySelector('.preview .plate span').textContent = year;
+    document.querySelector('.preview h2').textContent = name;
+    document.querySelector('.preview__private dd').textContent = value;
+  </script>
+
+</body>
+</html>
