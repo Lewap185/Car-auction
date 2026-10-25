@@ -4,7 +4,10 @@ import express from 'express';
 import cors from 'cors';
 import { carsProxy, CARS_PATHS } from './routes/cars.js';
 import { authProxy, AUTH_PATHS } from './routes/auth.js';
+import { auctionsProxy, AUCTIONS_PATHS } from './routes/auctions.js';
 import { errorHandler } from './middleware/errorHandling.js';
+import { authenticate } from './middleware/authenticate.js';
+
 
 const PORT = process.env.PORT || 3000;
 const NODE_ENV = process.env.NODE_ENV || 'development';
@@ -22,12 +25,15 @@ app.get('/health', (_req, res) => {
     upstreams: {
       carService: process.env.CAR_SERVICE_URL || 'http://localhost:4000',
       authService: process.env.AUTH_SERVICE_URL || 'http://localhost:4001',
+      auctionService: process.env.AUCTION_SERVICE_URL || 'http://localhost:4002',
     },
   });
 });
 
 app.use(authProxy);
+app.use(authenticate);
 app.use(carsProxy);
+app.use(auctionsProxy);
 
 app.use((_req, res) => {
   res.status(404).json({ error: 'Not found' });
@@ -38,8 +44,10 @@ app.use(errorHandler);
 app.listen(PORT, () => {
   const carServiceUrl = process.env.CAR_SERVICE_URL || 'http://localhost:4000';
   const authUrl = process.env.AUTH_SERVICE_URL || 'http://localhost:4001';
+  const auctionServiceUrl = process.env.AUCTION_SERVICE_URL || 'http://localhost:4002';
   console.log(`API gateway running at http://localhost:${PORT}`);
   console.log(`Environment: ${NODE_ENV}`);
   AUTH_PATHS.forEach((path) => console.log(`→ ${path.padEnd(14)} → ${authUrl} (public)`));
   CARS_PATHS.forEach((path) => console.log(`→ ${path.padEnd(14)} → ${carServiceUrl} (public)`));
+  AUCTIONS_PATHS.forEach((path) => console.log(`→ ${path.padEnd(14)} → ${auctionServiceUrl} (public)`));
 });

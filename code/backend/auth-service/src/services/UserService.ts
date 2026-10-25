@@ -3,16 +3,17 @@ import jwt from 'jsonwebtoken';
 import { prisma } from '../lib/prisma.js';
 import { HttpError } from '../middleware/errorHandling.js';
 import type { JwtPayload } from '../types/index.js';
+import type { RegisterInput } from '../validation/schemas.js';
 
 const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN || '7d';
 
 export class UserService {
-  async register(email: string, password: string) {
+  async register({ email, password, username, first_name, last_name }: RegisterInput) {
     const existing = await prisma.user.findUnique({ where: { email } });
     if (existing) throw new HttpError(409, 'Email already registered');
 
     const passwordHash = await bcrypt.hash(password, 10);
-    const user = await prisma.user.create({ data: { email, passwordHash } });
+    const user = await prisma.user.create({ data: { email, passwordHash, username, first_name, last_name } });
     const token = this.signToken(user);
     return { token, user: { id: user.id, email: user.email, role: user.role } };
   }

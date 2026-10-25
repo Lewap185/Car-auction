@@ -28,6 +28,19 @@ services:
     ports:
       - "4001:4001"
 
+  auction-service:
+    build: ./auction-service
+    environment:
+      DATABASE_URL: file:/data/database.sqlite
+      PORT: 4002
+      # Replaces all auctions with the sample data on every start; set to "false" to keep your data.
+      # The sample auctions point at the fixed ids of the cars seeded by car-service.
+      SEED_DATABASE: "true"
+    volumes:
+      - auction-data:/data
+    ports:
+      - "4002:4002"
+
   api-gateway-service:
     build: ./api-gateway-service
     environment:
@@ -35,12 +48,15 @@ services:
       # Service names resolve on the compose network; localhost would point at the gateway container itself
       CAR_SERVICE_URL: http://car-service:4000
       AUTH_SERVICE_URL: http://auth-service:4001
+      AUCTION_SERVICE_URL: http://auction-service:4002
     depends_on:
       - car-service
       - auth-service
+      - auction-service
     ports:
       - "3000:3000"
 
 volumes:
   car-data:
   auth-data:
+  auction-data:
