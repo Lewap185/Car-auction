@@ -16,6 +16,7 @@ const BASE = process.env.BASE_URL || `http://localhost:${process.env.PORT || 400
 // Unique per run so register doesn't collide with earlier runs
 const email = `test-${Date.now()}@example.com`;
 const password = 'supersecret1';
+const profile = { username: 'testuser', first_name: 'Test', last_name: 'User' };
 let token;
 
 async function request(method, path, { body, token } = {}) {
@@ -35,11 +36,12 @@ const tests = [
   { name: 'Health check', expect: 200, fn: () => request('GET', '/health') },
   {
     name: 'Register new user', expect: 201,
-    fn: () => request('POST', '/auth/register', { body: { email, password } }),
+    fn: () => request('POST', '/auth/register', { body: { email, password, ...profile } }),
     after: (res) => { token = res.data?.token; },
   },
-  { name: 'Register duplicate email', expect: 409, fn: () => request('POST', '/auth/register', { body: { email, password } }) },
-  { name: 'Register with short password', expect: 400, fn: () => request('POST', '/auth/register', { body: { email: `short-${email}`, password: 'short' } }) },
+  { name: 'Register duplicate email', expect: 409, fn: () => request('POST', '/auth/register', { body: { email, password, ...profile } }) },
+  { name: 'Register with short password', expect: 400, fn: () => request('POST', '/auth/register', { body: { email: `short-${email}`, password: 'short', ...profile } }) },
+  { name: 'Register without username/name', expect: 400, fn: () => request('POST', '/auth/register', { body: { email: `noname-${email}`, password } }) },
   { name: 'Login', expect: 200, fn: () => request('POST', '/auth/login', { body: { email, password } }) },
   { name: 'Login with wrong password', expect: 401, fn: () => request('POST', '/auth/login', { body: { email, password: 'wrongpassword' } }) },
   { name: 'Get /me with token', expect: 200, fn: () => request('GET', '/auth/me', { token }) },

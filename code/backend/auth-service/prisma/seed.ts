@@ -11,8 +11,8 @@ const prisma = new PrismaClient({ adapter });
 // Demo accounts for local development only — never use these credentials in production
 const DEMO_PASSWORD = 'supersecret1';
 const demoUsers = [
-  { email: 'student@example.com', role: 'USER' },
-  { email: 'admin@example.com', role: 'ADMIN' },
+  { email: 'student@example.com', username: 'student', first_name: 'Demo', last_name: 'Student', role: 'USER' },
+  { email: 'admin@example.com', username: 'admin', first_name: 'Demo', last_name: 'Admin', role: 'ADMIN' },
 ];
 
 async function main() {
@@ -21,12 +21,12 @@ async function main() {
   const passwordHash = await bcrypt.hash(DEMO_PASSWORD, 10);
 
   // Upsert instead of deleting: users who registered themselves are kept,
-  // and the demo accounts are reset to their known password and role.
-  for (const { email, role } of demoUsers) {
+  // and the demo accounts are reset to their known password, role and profile.
+  for (const { email, ...profile } of demoUsers) {
     await prisma.user.upsert({
       where: { email },
-      update: { passwordHash, role },
-      create: { email, passwordHash, role },
+      update: { passwordHash, ...profile },
+      create: { email, passwordHash, ...profile },
     });
   }
 

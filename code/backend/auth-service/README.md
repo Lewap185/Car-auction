@@ -73,6 +73,9 @@ docker run -p 4001:4001 \
 erDiagram
     USER {
         int    id
+        string username
+        string first_name
+        string last_name
         string email
         string password_hash
         string role  "USER | ADMIN"
@@ -138,10 +141,22 @@ Base URL: `http://localhost:4001` (or `http://localhost:3000` through the gatewa
 | POST | `/auth/login` | No | Verify credentials, returns a JWT |
 | GET | `/auth/me` | Yes (`Authorization: Bearer <token>`) | Returns the authenticated user |
 
-**`POST /auth/register` / `POST /auth/login` request body** (the seeded `student@example.com` can log in right away; for register, use an email that doesn't exist yet):
+**`POST /auth/login` request body** (the seeded `student@example.com` can log in right away):
 
 ```json
 { "email": "student@example.com", "password": "supersecret1" }
+```
+
+**`POST /auth/register` request body** (use an email that doesn't exist yet; `username`, `first_name` and `last_name` are required):
+
+```json
+{
+  "email": "jane@example.com",
+  "password": "supersecret1",
+  "username": "jane",
+  "first_name": "Jane",
+  "last_name": "Doe"
+}
 ```
 
 **Response (both routes):**

@@ -12,6 +12,9 @@ datasource db {
 
 model User {
   id           Int      @id @default(autoincrement())
+  username     String 
+  first_name   String
+  last_name    String
   email        String   @unique
   passwordHash String   @map("password_hash")
   role         String   @default("USER")

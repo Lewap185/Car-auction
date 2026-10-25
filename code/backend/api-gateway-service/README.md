@@ -12,6 +12,7 @@ A single entry point that proxies incoming HTTP traffic to the backend services 
 - npm
 - `car-service` running locally (see `../car-service/README.md`)
 - `auth-service` running locally (see `../auth-service/README.md`) — required for `/auth`
+- `auction-service` running locally (see `../auction-service/README.md`) — required for `/auctions`
 
 ### Installation
 
@@ -41,16 +42,17 @@ docker build -t api-gateway-service .
 docker run -p 3000:3000 --env-file .env api-gateway-service
 ```
 
-Inside a container, `localhost` refers to the container itself, not your machine. If `car-service` and `auth-service` run on your host, override the upstream URLs with `host.docker.internal`:
+Inside a container, `localhost` refers to the container itself, not your machine. If the services run on your host, override the upstream URLs with `host.docker.internal`:
 
 ```bash
 docker run -p 3000:3000 --env-file .env \
   -e CAR_SERVICE_URL=http://host.docker.internal:4000 \
   -e AUTH_SERVICE_URL=http://host.docker.internal:4001 \
+  -e AUCTION_SERVICE_URL=http://host.docker.internal:4002 \
   api-gateway-service
 ```
 
-To run the gateway together with both services, use the `docker-compose.yml` in the repository root instead.
+To run the gateway together with all services, use the `docker-compose.yml` in the repository root instead.
 
 ---
 
@@ -62,6 +64,7 @@ src/
 ├── middleware/
 │   └── errorHandling.ts    # asyncHandler wrapper + central error handler
 ├── routes/
+│   ├── auctions.ts         # /auctions → auction-service
 │   ├── auth.ts             # /auth → auth-service
 │   └── cars.ts             # /cars → car-service
 └── validation/
@@ -84,15 +87,16 @@ This service uses native ESM, so relative imports end in `.js` (TypeScript resol
 | --- | --- | --- |
 | `/auth` | `auth-service` (`AUTH_SERVICE_URL`) | No — must stay reachable so anyone can register/log in |
 | `/cars` | `car-service` (`CAR_SERVICE_URL`) | No |
+| `/auctions` | `auction-service` (`AUCTION_SERVICE_URL`) | No |
 | `/health` | handled locally, reports gateway status and configured upstreams | No |
 
 Requests to any other path receive a `404`.
 
 This is a pass-through proxy — it doesn't re-implement each route, it just forwards matching paths (any method) to the upstream service and streams back its response, including error responses. Each upstream service is the source of truth for its own request validation and business logic.
 
-Because `express.json()` runs before the proxy (so `/health` and other local routes can read a JSON body), request bodies are already parsed by the time they reach the proxy. The proxy re-serializes them via `http-proxy-middleware`'s `fixRequestBody` (wired into `on.proxyReq`) — without it, write requests forwarded through the gateway would hang waiting for a body that was already consumed. Both `src/routes/cars.ts` and `src/routes/auth.ts` need this.
+Because `express.json()` runs before the proxy (so `/health` and other local routes can read a JSON body), request bodies are already parsed by the time they reach the proxy. The proxy re-serializes them via `http-proxy-middleware`'s `fixRequestBody` (wired into `on.proxyReq`) — without it, write requests forwarded through the gateway would hang waiting for a body that was already consumed. Every proxy in `src/routes/` needs this.
 
-See `src/routes/cars.ts` / `src/routes/auth.ts` for the proxy definitions and `src/server.ts` for how they're mounted.
+See `src/routes/cars.ts` / `src/routes/auth.ts` / `src/routes/auctions.ts` for the proxy definitions and `src/server.ts` for how they're mounted.
 
 ---
 
@@ -122,6 +126,7 @@ NODE_ENV=development
 # Downstream services
 CAR_SERVICE_URL=http://localhost:4000
 AUTH_SERVICE_URL=http://localhost:4001
+AUCTION_SERVICE_URL=http://localhost:4002
 ```
 
 | Variable | Description | Default if unset |
@@ -130,6 +135,7 @@ AUTH_SERVICE_URL=http://localhost:4001
 | `NODE_ENV` | Runtime environment | `development` |
 | `CAR_SERVICE_URL` | Base URL of `car-service` | `http://localhost:4000` |
 | `AUTH_SERVICE_URL` | Base URL of `auth-service` | `http://localhost:4001` |
+| `AUCTION_SERVICE_URL` | Base URL of `auction-service` | `http://localhost:4002` |
 
 When you add a new variable, add it to `.env.example` too (with a safe placeholder value, never a real secret) so others know it exists.
 
@@ -160,7 +166,7 @@ npm run dev           # Start dev server with hot reload (tsx watch)
 npm run build         # Compile TypeScript
 npm start             # Run compiled build
 npm run type-check    # TypeScript check without building
-npm run test:api      # Smoke-test the gateway (car-service and auth-service must be running)
+npm run test:api      # Smoke-test the gateway (car-service, auth-service and auction-service must be running)
 ```
 
 ---

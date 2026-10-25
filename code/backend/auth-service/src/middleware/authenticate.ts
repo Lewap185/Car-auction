@@ -16,7 +16,6 @@ export const authenticate = (req: Request, res: Response, next: NextFunction): v
     res.status(401).json({ error: 'Missing or invalid Authorization header' });
     return;
   }
-
   const token = authHeader.slice(7);
   try {
     const payload = jwt.verify(token, process.env.JWT_SECRET!) as unknown as JwtPayload;

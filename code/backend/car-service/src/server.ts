@@ -1,6 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
+import path from 'path';
 import { carsRouter } from './routes/cars.js';
 import { errorHandler } from './middleware/errorHandling.js';
 import { requestLogger } from './middleware/requestLogger.js';
@@ -20,6 +21,7 @@ app.get('/health', (_req, res) => {
   res.json({ status: 'ok', service: 'car-service', environment: NODE_ENV });
 });
 
+app.use('/cars/photos', express.static(path.join(process.cwd(), 'src', 'photos')));
 app.use('/cars', carsRouter);
 
 app.use(errorHandler);

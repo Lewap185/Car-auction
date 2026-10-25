@@ -13,7 +13,10 @@ export const carsProxy = createProxyMiddleware({
     // server.ts runs express.json() before this proxy, which drains the request
     // stream; re-serialize the parsed body onto the proxied request, or else
     // writes reach car-service with an empty body.
-    proxyReq: fixRequestBody,
+    // Multipart uploads (car photos) are never parsed by express.json(), so pass them through untouched.
+    proxyReq: (proxyReq, req) => {
+      if (!req.headers['content-type']?.startsWith('multipart/form-data')) fixRequestBody(proxyReq, req);
+    },
     error: (_err, _req, res) => {
       const response = res as ServerResponse;
       response.writeHead(502, { 'Content-Type': 'application/json' });

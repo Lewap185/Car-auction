@@ -1,0 +1,24 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+  // Explicit so the output is identical on every platform (no .ts import extensions / CJS surprises)
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Auction {
+  id         String   @id @default(uuid())
+  carId      String   @unique @map("car_id")
+  minimumBid Int      @map("minimum_bid")
+  reserve    Int
+  beginDate  DateTime @map("begin_date")
+  endDate    DateTime @map("end_date")
+  closed     Boolean  @default(false)
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  @@map("auctions")
+}
