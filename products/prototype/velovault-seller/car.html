@@ -25,7 +25,7 @@
       <div class="user">
         <span class="avatar" aria-hidden="true">JK</span>
         <span class="user__name">Johan Kodde</span>
-        <a href="register.html">Log out</a>
+        <a href="login.html">Log out</a>
       </div>
     </div>
   </header>
@@ -111,10 +111,13 @@
 
         <section aria-labelledby="h-history">
           <h2 id="h-history">History</h2>
-          <div class="prose">
-            <p>Delivered new in 1971 to its first owner in Stuttgart. In 1983 it was bought by its second owner in Utrecht, who used it for weekend touring.</p>
-            <p>The interior was retrimmed in dark red leather in 2008. In 2019 the engine was rebuilt by a Mercedes-Benz classic specialist, and the brakes were renewed in 2022. Invoices and records for both are included.</p>
-          </div>
+          <ol class="timeline">
+            <li><time datetime="1971">1971</time>Delivered new to its first owner in Stuttgart.</li>
+            <li><time datetime="1983">1983</time>Bought by its second owner in Utrecht, who used it for weekend touring.</li>
+            <li><time datetime="2008">2008</time>Interior retrimmed in dark red leather.</li>
+            <li><time datetime="2019">2019</time>Engine rebuilt by a Mercedes-Benz classic specialist, invoices included.</li>
+            <li><time datetime="2022">2022</time>Brakes renewed, with records.</li>
+          </ol>
         </section>
 
         <section aria-labelledby="h-auctions">
@@ -156,8 +159,8 @@
       <h2 id="delete-280se-title">Delete Mercedes-Benz 280 SE 3.5 Coupé?</h2>
       <p>The car, its photos and its details are removed from your garage. This can't be undone.</p>
       <div class="modal__actions">
-        <a class="btn btn--quiet" href="#close">Keep car</a>
         <button class="btn btn--danger" type="button">Delete car</button>
+        <a class="btn btn--success btn--lg" href="#close">Keep car</a>
       </div>
     </div>
   </div>
