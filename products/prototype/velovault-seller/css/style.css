@@ -377,13 +377,20 @@ img { display: block; max-width: 100%; }
 
 .btn--secondary { background: var(--surface); color: var(--ink); border-color: var(--line-2); box-shadow: var(--shadow-sm); }
 .btn--secondary:hover { border-color: #9ca2ab; box-shadow: var(--shadow); }
+.btn--grey      { background: var(--steel); color: #fff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12); }
+.btn--grey:hover { background: var(--ink-2); box-shadow: 0 8px 18px -6px rgba(16, 18, 22, .35); }
+.btn--grey-light { background: var(--line); color: var(--ink); box-shadow: var(--shadow-sm); }
+.btn--grey-light:hover { background: var(--line-2); box-shadow: var(--shadow); }
 .btn--quiet     { background: transparent; color: var(--ink-2); border-color: var(--line-2); }
 .btn--quiet:hover { color: var(--ink); background: var(--surface); border-color: #9ca2ab; }
 .btn--danger    { background: var(--red); color: #fff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12); }
 .btn--danger:hover { background: #962c24; box-shadow: 0 8px 18px -6px rgba(178, 54, 44, .5); }
+.btn--success   { background: var(--success); color: #fff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12); }
+.btn--success:hover { background: #065f46; box-shadow: 0 8px 18px -6px rgba(4, 120, 87, .5); }
 .btn--danger-text { background: transparent; color: var(--red); padding-left: 6px; padding-right: 6px; }
 .btn--danger-text:hover { background: var(--red-tint); }
 .btn--sm { padding: 7px 12px; font-size: .86rem; }
+.btn--lg { padding: 14px 26px; font-size: 1.02rem; font-weight: 800; }
 .btn:disabled { opacity: .4; cursor: not-allowed; }
 .btn--danger-text:disabled:hover { background: transparent; }
 
@@ -694,6 +701,23 @@ select.input {
   pointer-events: none;
 }
 .money .input { padding-left: 28px; font-variant-numeric: tabular-nums; }
+
+/* History: one row per year, shown on the car page as a timeline */
+.history-head,
+.history-row {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr) 44px;
+  gap: 10px;
+  align-items: center;
+}
+.history-head { color: var(--steel); font-size: .84rem; font-weight: 600; }
+.history-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.history-row { animation: rise .4s var(--ease) both; }
+.history-row .input[type="number"] { font-variant-numeric: tabular-nums; }
+.history-row__remove { width: 44px; height: 44px; padding: 0; }
+.history-add { align-self: flex-start; margin-top: 4px; }
+.history-row__remove svg,
+.history-add svg { width: 14px; height: 14px; }
 
 fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 legend { padding: 0; }
@@ -1051,9 +1075,9 @@ legend { padding: 0; }
 .modal__box h2 { font-size: 1.3rem; margin-bottom: 10px; }
 .modal__box > p { color: var(--ink-2); }
 .modal__box .field { margin-top: 18px; }
-.modal__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 24px; }
+.modal__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 10px; margin-top: 24px; }
 
-/* ---------- Register ---------- */
+/* ---------- Register and log in ---------- */
 
 .auth { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; }
 
@@ -1124,6 +1148,8 @@ legend { padding: 0; }
 .auth__inner .btn { width: 100%; margin-top: 6px; padding-top: 13px; padding-bottom: 13px; }
 .auth__switch { margin-top: 20px; font-size: .92rem; color: var(--ink-2); text-align: center; animation: fade .8s ease .6s both; }
 .auth__switch a { font-weight: 600; }
+.field__row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.field__row a { color: var(--ink-2); font-size: .86rem; }
 
 /* ---------- Scroll reveal ----------
    Where the browser supports scroll-driven animations, content further
@@ -1187,6 +1213,7 @@ legend { padding: 0; }
 
   .page { padding: 28px 16px 72px; }
   .fields { grid-template-columns: 1fr; }
+  .history-head, .history-row { grid-template-columns: 80px minmax(0, 1fr) 44px; gap: 8px; }
   .form-section { padding: 20px; }
   .spec-list { grid-template-columns: 1fr 1fr; }
   .form-foot .btn { flex: 1; }

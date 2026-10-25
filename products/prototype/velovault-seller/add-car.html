@@ -25,7 +25,7 @@
       <div class="user">
         <span class="avatar" aria-hidden="true">JK</span>
         <span class="user__name">Johan Kodde</span>
-        <a href="register.html">Log out</a>
+        <a href="login.html">Log out</a>
       </div>
     </div>
   </header>
@@ -137,16 +137,36 @@
               <label class="label" for="description">Description</label>
               <textarea class="input input--long" id="description" name="description" required placeholder="How the car is today: engine, gearbox, bodywork, interior and anything that doesn't work."></textarea>
             </div>
-            <div class="field field--full">
-              <label class="label" for="history">History</label>
-              <textarea class="input" id="history" name="history" required placeholder="Previous owners, restorations, service records, rallies or shows. Add years where you can."></textarea>
+            <!-- History is entered as year + event, so the car page can show it as a timeline -->
+            <div class="field field--full" role="group" aria-labelledby="history-label">
+              <span class="label" id="history-label">History</span>
+              <div class="history-head" aria-hidden="true"><span>Year</span><span>What happened</span></div>
+              <ol class="history-rows">
+                <li class="history-row">
+                  <input class="input" name="history_year" type="number" min="1900" max="2026" placeholder="1967" aria-label="Year" required>
+                  <input class="input" name="history_event" type="text" placeholder="Delivered new to its first owner in Brussels" aria-label="What happened" required>
+                  <button class="btn btn--quiet history-row__remove" type="button" aria-label="Remove this line"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2"/></svg></button>
+                </li>
+                <li class="history-row">
+                  <input class="input" name="history_year" type="number" min="1900" max="2026" placeholder="1974" aria-label="Year">
+                  <input class="input" name="history_event" type="text" placeholder="Bought by its second owner, who kept it for 31 years" aria-label="What happened">
+                  <button class="btn btn--quiet history-row__remove" type="button" aria-label="Remove this line"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2"/></svg></button>
+                </li>
+                <li class="history-row">
+                  <input class="input" name="history_year" type="number" min="1900" max="2026" placeholder="2016" aria-label="Year">
+                  <input class="input" name="history_event" type="text" placeholder="Body-off restoration by a marque specialist, invoices included" aria-label="What happened">
+                  <button class="btn btn--quiet history-row__remove" type="button" aria-label="Remove this line"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2"/></svg></button>
+                </li>
+              </ol>
+              <button class="btn btn--secondary btn--sm history-add" id="add-history" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2"/></svg>Add a year</button>
+              <p class="help">One line per event: owners, restorations, service work, rallies or shows. Bidders see the lines as a timeline, in order of year.</p>
             </div>
           </div>
         </section>
 
         <div class="form-foot">
-          <a class="btn btn--quiet" href="index.html">Cancel</a>
-          <button class="btn btn--primary" type="submit">Save car</button>
+          <a class="btn btn--danger" href="index.html">Cancel</a>
+          <button class="btn btn--success" type="submit">Save car</button>
         </div>
 
       </form>
@@ -173,6 +193,46 @@
   <footer class="site-footer">
     <div class="site-footer__inner">© 2026 VeloVault, Middelburg</div>
   </footer>
+
+  <template id="history-row">
+    <li class="history-row">
+      <input class="input" name="history_year" type="number" min="1900" max="2026" aria-label="Year">
+      <input class="input" name="history_event" type="text" aria-label="What happened">
+      <button class="btn btn--quiet history-row__remove" type="button" aria-label="Remove this line"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2"/></svg></button>
+    </li>
+  </template>
+
+  <!-- History rows: add and remove lines. The first line is required,
+       later lines only once something is typed in them. -->
+  <script>
+    const rows = document.querySelector('.history-rows');
+    const addButton = document.getElementById('add-history');
+
+    function update() {
+      [...rows.children].forEach((row, i) => {
+        const [year, event] = row.querySelectorAll('input');
+        year.required = event.required = i === 0 || year.value !== '' || event.value !== '';
+        row.querySelector('button').disabled = rows.children.length === 1;
+      });
+    }
+
+    addButton.addEventListener('click', () => {
+      rows.append(document.getElementById('history-row').content.cloneNode(true));
+      rows.lastElementChild.querySelector('input').focus();
+      update();
+    });
+
+    rows.addEventListener('click', e => {
+      const remove = e.target.closest('.history-row__remove');
+      if (!remove) return;
+      remove.closest('.history-row').remove();
+      addButton.focus();
+      update();
+    });
+
+    rows.addEventListener('input', update);
+    update();
+  </script>
 
 </body>
 </html>

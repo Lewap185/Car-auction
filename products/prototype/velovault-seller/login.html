@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in | VeloVault</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="auth">
+
+    <div class="auth__visual">
+      <a class="logo" href="login.html">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="16" cy="16" r="3.5" fill="currentColor"/><path d="M3.5 14.5h9M19.5 14.5h9M16 19.5V29" stroke="currentColor" stroke-width="3"/></svg>
+        VeloVault
+      </a>
+      <div class="auth__car" aria-hidden="true"></div>
+      <div class="auth__pitch">
+        <h1>Sell your classic to collectors in the Netherlands and Belgium.</h1>
+        <p>List your car, set your own terms and follow every bid.</p>
+      </div>
+    </div>
+
+    <!-- FR-02: log in with email and password. FR-03: link to reset a forgotten password -->
+    <main class="auth__form">
+      <div class="auth__inner">
+        <h2>Log in</h2>
+        <p>Welcome back. Log in to manage your cars and auctions.</p>
+
+        <form action="index.html" method="get">
+          <div class="field">
+            <label class="label" for="email">Email</label>
+            <input class="input" id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <div class="field__row">
+              <label class="label" for="password">Password</label>
+              <a href="#">Forgot password?</a>
+            </div>
+            <input class="input" id="password" name="password" type="password" autocomplete="current-password" required>
+          </div>
+          <button class="btn btn--primary" type="submit">Log in</button>
+        </form>
+
+        <p class="auth__switch">No account yet? <a href="register.html">Create an account</a></p>
+      </div>
+    </main>
+
+  </div>
+
+</body>
+</html>
